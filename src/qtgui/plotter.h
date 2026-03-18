@@ -279,6 +279,10 @@ private:
     QString     m_HDivText[HORZ_DIVS_MAX+1];
     bool        m_Running;
     bool        m_DrawOverlay;
+    // branch additions
+    qint64      m_cursorFreqHz;     // Last mouse hover frequency in Hz (0 if no valid hover)
+    qint64 getCursorFreqHz() const { return m_cursorFreqHz; }
+    
     qint64      m_CenterFreq;       // The HW frequency
     qint64      m_FftCenter;        // Center freq in the -span ... +span range
     qint64      m_DemodCenterFreq;

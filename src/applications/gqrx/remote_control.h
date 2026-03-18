@@ -77,6 +77,7 @@ public:
     }
 
     void setHosts(QStringList hosts);
+    void setPlotter(CPlotter *plotter);
     QStringList getHosts(void) const
     {
         return rc_allowed_hosts;
@@ -156,6 +157,7 @@ private:
     gain_list_t gains;             /*!< Possible and current gain settings */
     bool        is_audio_muted;
 
+    CPlotter   *m_plotter = nullptr;   // ← ADD THIS LINE (for cursor command)
     void        setNewRemoteFreq(qint64 freq);
     int         modeStrToInt(QString mode_str);
     QString     intToModeStr(int mode);

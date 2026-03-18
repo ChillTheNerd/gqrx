@@ -145,6 +145,8 @@ CPlotter::CPlotter(QWidget *parent) : QFrame(parent)
     m_CumWheelDelta = 0;
     m_FreqUnits = 1000000;
     m_CursorCaptured = NOCAP;
+    // branch additions
+    m_cursorFreqHz = 0; // initialize to 0 (no valid hover)
     m_Running = false;
     m_DrawOverlay = true;
     m_2DPixmap = QPixmap();
@@ -313,6 +315,16 @@ void CPlotter::mouseMoveEvent(QMouseEvent* event)
             }
             m_GrabPosition = 0;
         }
+       // ←←← PUT THE SAFEGUARD + FREQUENCY CAPTURE HERE ←←←
+        if (px >= m_YAxisWidth && px < w)
+            {
+                qint64 freq = freqFromX(px); // px is the scaled x position
+                m_cursorFreqHz = freq;
+            }
+        else
+            {
+                m_cursorFreqHz = 0;
+            }
     }
     else
     {
@@ -549,6 +561,7 @@ void CPlotter::mouseMoveEvent(QMouseEvent* event)
         if (NOCAP != m_CursorCaptured)
             setCursor(QCursor(Qt::ArrowCursor));
         m_CursorCaptured = NOCAP;
+        m_cursorFreqHz = 0;   // Optional: also clear when leaving the plot area
     }
 }
 

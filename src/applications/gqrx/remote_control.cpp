@@ -66,6 +66,10 @@ RemoteControl::~RemoteControl()
     stop_server();
 }
 
+void RemoteControl::setPlotter(CPlotter *plotter)
+{
+    m_plotter = plotter;
+}
 /*! \brief Start the server. */
 void RemoteControl::start_server()
 {
@@ -254,6 +258,14 @@ void RemoteControl::startRead()
             answer = cmd_LOS();
         else if (cmd == "LNB_LO")
             answer = cmd_lnb_lo(cmdlist);
+        else if (cmd == "h")   // NEW: return mouse cursor/hover frequency in Hz
+        {
+            if (m_plotter)
+                answer = QString("%1\n").arg(m_plotter->getCursorFreqHz());
+            else
+                answer = "0\n";
+            answer += "RPRT 0\n";
+        }
         else if (cmd == "\\chk_vfo")
             answer = QString("0\n");
         else if (cmd == "\\dump_state")
