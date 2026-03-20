@@ -116,6 +116,7 @@ MainWindow::MainWindow(const QString& cfgfile, bool edit_conf, QWidget *parent) 
 
     // remote controller
     remote = new RemoteControl();
+    remote->setPlotter(ui->plotter);
 
     /* meter timer */
     meter_timer = new QTimer(this);
@@ -2559,3 +2560,4 @@ void MainWindow::toggleMarkers()
     enableMarkers(!d_show_markers);
     uiDockFft->setMarkersEnabled(d_show_markers);
 }
+

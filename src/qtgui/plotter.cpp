@@ -92,6 +92,7 @@ CPlotter::CPlotter(QWidget *parent) : QFrame(parent)
     setAttribute(Qt::WA_OpaquePaintEvent, true);
     setAttribute(Qt::WA_NoSystemBackground, true);
     setMouseTracking(true);
+    qDebug() << "Mouse tracking enabled on plotter:" << hasMouseTracking();
 
     m_TooltipsEnabled = false;
     setStatusTip(tr(STATUS_TIP));
@@ -196,6 +197,8 @@ QSize CPlotter::sizeHint() const
 
 void CPlotter::mouseMoveEvent(QMouseEvent* event)
 {
+    qDebug() << "CPlotter::mouseMoveEvent triggered! pos:" << event->pos() << "global:" << event->globalPos();
+    qDebug() << "mouseMoveEvent triggered at" << event->pos();
     QPoint pt = event->pos();
 
     int w = m_OverlayPixmap.width();
@@ -203,6 +206,16 @@ void CPlotter::mouseMoveEvent(QMouseEvent* event)
     int px = qRound((qreal)pt.x() * m_DPR);
     int py = qRound((qreal)pt.y() * m_DPR);
     QPoint ppos = QPoint(px, py);
+
+    // --- CORTEX/CHELSI GLOBAL FREQUENCY CAPTURE ---
+    // This executes before the spectrum/waterfall split, 
+    // ensuring we capture the frequency anywhere on the plot.
+    if (px >= m_YAxisWidth && px < w) {
+        m_cursorFreqHz = freqFromX(px);
+    } else {
+        m_cursorFreqHz = 0;
+    }
+    // ----------------------------------------------
 
     /* mouse enter / mouse leave events */
     if (py < h)
@@ -315,16 +328,6 @@ void CPlotter::mouseMoveEvent(QMouseEvent* event)
             }
             m_GrabPosition = 0;
         }
-       // ←←← PUT THE SAFEGUARD + FREQUENCY CAPTURE HERE ←←←
-        if (px >= m_YAxisWidth && px < w)
-            {
-                qint64 freq = freqFromX(px); // px is the scaled x position
-                m_cursorFreqHz = freq;
-            }
-        else
-            {
-                m_cursorFreqHz = 0;
-            }
     }
     else
     {

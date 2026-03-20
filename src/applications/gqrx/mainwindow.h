@@ -261,6 +261,8 @@ private slots:
     void iqFftTimeout();
     void audioFftTimeout();
     void rdsTimeout();
+    
+    
 };
 
 #endif // MAINWINDOW_H
